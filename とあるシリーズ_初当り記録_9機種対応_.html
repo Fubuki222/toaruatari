@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>とあるシリーズ 初当り記録（9機種対応）</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+      background-color: #090e1a;
+      color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .rainbow-pill {
+      background: linear-gradient(90deg, #f43f5e, #f59e0b, #10b981, #06b6d4, #6366f1, #ec4899);
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+    .card-surface {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(51, 65, 85, 0.72);
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+    .toast-enter {
+      animation: toastIn 0.2s ease-out;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 10px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-14">
+  <div class="max-w-lg mx-auto px-3.5 pt-4 space-y-3.5">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <h1 class="text-lg font-extrabold tracking-tight text-white truncate">とある 初当り記録</h1>
+        <p class="text-[11px] text-emerald-400 flex items-center gap-1.5 mt-0.5">
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span id="save-status">自動保存ON</span>
+        </p>
+      </div>
+      <button id="open-backup-btn" type="button" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-600/80 text-slate-200 transition">
+        セーブ・復元
+      </button>
+    </header>
+
+    <!-- Machine Tabs (grouped by series) -->
+    <nav class="bg-slate-900/90 p-2 rounded-2xl border border-slate-800 space-y-2" aria-label="機種選択">
+      <div>
+        <div class="text-[10px] font-bold text-slate-400 px-1 mb-1">禁書目録</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" data-machine="index1" class="machine-tab py-2 px-2 rounded-xl text-center transition">
+            <div class="text-xs font-extrabold leading-tight">初代（319）</div>
+            <div id="tab-count-index1" class="text-[10px] opacity-80 mt-0.5">0件</div>
+          </button>
+          <button type="button" data-machine="index2" class="machine-tab py-2 px-2 rounded-xl text-center transition">
+            <div class="text-xs font-extrabold leading-tight">禁書2（319）</div>
+            <div id="tab-count-index2" class="text-[10px] opacity-80 mt-0.5">0件</div>
+          </button>
+          <button type="button" data-machine="index2light" class="machine-tab py-2 px-2 rounded-xl text-center transition">
+            <div class="text-xs font-extrabold leading-tight">禁書2 Light</div>
+            <div id="tab-count-index2light" class="text-[10px] opacity-80 mt-0.5">0件</div>
+          </button>
+          <button type="button" data-machine="index3" class="machine-tab py-2 px-2 rounded-xl text-center transition">
+            <div class="text-xs font-extrabold leading-tight">禁書3（348）</div>
+            <div id="tab-count-index3" class="text-[10px] opacity-80 mt-0.5">0件</div>
+          </button>
+        </div>
+      </div>
+      <div>
+        <div class="text-[10px] font-bold text-slate-400 px-1 mb-1">超電磁砲</div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" data-machine="railgun1" class="machine-tab py-2 px-1.5 rounded-xl text-center transition">
+            <div class="text-[11px] font-extrabold leading-tight">初代（239）</div>
+            <div id="tab-count-railgun1" class="text-[10px] opacity-80 mt-0.5">0件</div>
+          </button>
+          <button type="button" data-machine="railgun2" class="machine-tab py-2 px-1.5 rounded-xl text-center transition">
+            <div class="text-[11px] font-extrabold leading-tight">2（319）</div>
+            <div id="tab-count-railgun2" class="text-[10px] opacity-80 mt-0.5">0件</div>
+          </button>
+          <button type="button" data-machine="railgunpn" class="machine-tab py-2 px-1.5 rounded-xl text-center transition">
+            <div class="text-[11px] font-extrabold leading-tight">PN（169）</div>
+            <div id="tab-count-railgunpn" class="text-[10px] opacity-80 mt-0.5">0件</div>
+          </button>
+        </div>
+      </div>
+      <div>
+        <div class="text-[10px] font-bold text-slate-400 px-1 mb-1">一方通行</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" data-machine="accel1" class="machine-tab py-2 px-2 rounded-xl text-center transition">
+            <div class="text-xs font-extrabold leading-tight">初代（539）</div>
+            <div id="tab-count-accel1" class="text-[10px] opacity-80 mt-0.5">0件</div>
+          </button>
+          <button type="button" data-machine="accelsaikyo" class="machine-tab py-2 px-2 rounded-xl text-center transition">
+            <div class="text-xs font-extrabold leading-tight">最狂（253）</div>
+            <div id="tab-count-accelsaikyo" class="text-[10px] opacity-80 mt-0.5">0件</div>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Machine Spec Banner -->
+    <div id="spec-banner" class="card-surface rounded-xl px-3 py-2 text-[11px] flex flex-wrap items-center justify-between gap-x-3 gap-y-1"></div>
+
+    <!-- Summary Stats -->
+    <section class="card-surface rounded-2xl p-3.5 shadow-lg space-y-3">
+      <div class="grid grid-cols-3 gap-2">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 text-center">
+          <div class="text-[10px] font-medium text-slate-400">初当り回数</div>
+          <div id="stat-hits" class="text-xl font-extrabold text-white mt-0.5">0<span class="text-xs font-medium text-slate-400 ml-0.5">回</span></div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 text-center">
+          <div class="text-[10px] font-medium text-slate-400">平均初当り</div>
+          <div id="stat-avg-spin" class="text-xl font-extrabold text-sky-300 mt-0.5">-</div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 text-center">
+          <div class="text-[10px] font-medium text-slate-400">総回転数</div>
+          <div id="stat-total-spin" class="text-xl font-extrabold text-slate-100 mt-0.5">0<span class="text-xs font-medium text-slate-400 ml-0.5">G</span></div>
+          <div id="stat-pending-sub" class="hidden text-[9px] font-semibold text-amber-300/90 mt-0.5 leading-tight"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between gap-1">
+          <div class="min-w-0">
+            <div id="stat-rush-label" class="text-[10px] font-semibold text-sky-300/90 truncate">ST突入率</div>
+            <div id="stat-rush-rate" class="text-lg font-extrabold text-sky-300">0.0%</div>
+            <div id="stat-rush-spec" class="text-[10px] text-slate-500">理論 100%</div>
+          </div>
+          <div id="stat-rush-count" class="text-xs text-slate-400 font-medium shrink-0">0 / 0</div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between gap-1">
+          <div class="min-w-0">
+            <div id="stat-lt-label" class="text-[10px] font-semibold text-amber-300/90 truncate">遊タイム率</div>
+            <div id="stat-lt-rate" class="text-lg font-extrabold text-amber-300">0.0%</div>
+            <div id="stat-lt-spec" class="text-[10px] text-slate-500">800G発動</div>
+          </div>
+          <div id="stat-lt-count" class="text-xs text-slate-400 font-medium shrink-0">0 / 0</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-1.5 text-[11px] text-slate-300 bg-slate-900/60 border border-slate-800/80 rounded-xl px-2.5 py-2 text-center">
+        <div>
+          <div class="text-[10px] text-slate-400">最高連チャン</div>
+          <strong id="stat-max-streak" class="text-emerald-300 font-bold">-</strong>
+        </div>
+        <div>
+          <div id="stat-avg-streak-label" class="text-[10px] text-slate-400">ST平均連</div>
+          <strong id="stat-avg-streak" class="text-emerald-300 font-bold">-</strong>
+        </div>
+        <div>
+          <div class="text-[10px] text-slate-400">駆け抜け率</div>
+          <strong id="stat-kakenuke-rate" class="text-rose-300 font-bold">-</strong>
+          <span id="stat-kakenuke-count" class="text-[9px] text-slate-500 block leading-tight">0 / 0</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 text-xs text-slate-300 bg-slate-900/60 border border-slate-800/80 rounded-xl px-3 py-2">
+        <div class="flex items-center justify-between gap-1">
+          <span class="text-slate-400">最大出玉</span>
+          <strong id="stat-max-payout" class="text-amber-300 font-extrabold tabular-nums">-</strong>
+        </div>
+        <div class="flex items-center justify-between gap-1">
+          <span class="text-slate-400">累計出玉</span>
+          <strong id="stat-total-payout" class="text-slate-100 font-bold tabular-nums">-</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pending Hamari Accumulator -->
+    <section id="pending-section" class="card-surface rounded-2xl p-3.5 shadow-lg space-y-2.5 border-amber-500/25">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-[11px] font-bold text-amber-300">未当選ハマり（途中経過の加算）</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">前回分を保存して、今回分を足し上げできます</div>
+        </div>
+        <div class="text-right shrink-0">
+          <span class="text-[10px] text-slate-400 mr-1">現在</span>
+          <span id="pending-display" class="text-xl font-extrabold text-amber-300 tabular-nums">0</span>
+          <span class="text-[11px] font-semibold text-slate-400 ml-0.5">回転</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="relative flex-1">
+          <input id="input-pending-add" type="number" inputmode="numeric" min="0" placeholder="今回回した回転数（例: 200）"
+            class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none px-3 py-2 text-sm font-bold text-white pr-10" />
+          <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400">G</span>
+        </div>
+        <button id="pending-add-btn" type="button"
+          class="shrink-0 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 text-xs font-extrabold transition">
+          ＋加算
+        </button>
+      </div>
+
+      <div id="pending-preview-row" class="hidden flex items-center justify-between text-[11px] px-1">
+        <span id="pending-preview-text" class="text-amber-200 font-semibold"></span>
+        <div class="flex items-center gap-2">
+          <button id="pending-set-btn" type="button" class="text-slate-300 hover:text-white underline text-[10px] font-semibold">この値で上書き</button>
+          <button id="pending-reset-btn" type="button" class="text-rose-300 hover:text-rose-200 underline text-[10px] font-semibold">0に戻す</button>
+        </div>
+      </div>
+
+      <div id="pending-quick-actions" class="hidden flex items-center justify-end gap-3 pt-0.5">
+        <button id="pending-to-hit-btn" type="button" class="text-[11px] font-semibold text-sky-300 hover:text-sky-200 underline">当り入力欄へセット</button>
+        <button id="pending-reset-btn-2" type="button" class="text-[11px] font-semibold text-rose-300 hover:text-rose-200 underline">0に戻す</button>
+      </div>
+    </section>
+
+    <!-- Entry Form -->
+    <section class="card-surface rounded-2xl p-4 shadow-lg space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h2 id="form-title" class="text-sm font-bold text-sky-300">初代の当たりを記録</h2>
+        <button id="cancel-edit-btn" type="button" class="hidden text-xs font-semibold text-slate-400 hover:text-slate-200 underline">
+          編集キャンセル
+        </button>
+      </div>
+
+      <!-- Spins -->
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <label for="input-spins" class="block text-xs font-semibold text-slate-300">当たった回転数</label>
+          <span id="hit-pending-badge" class="hidden text-[10px] font-bold text-amber-300 bg-amber-500/15 border border-amber-500/35 px-2 py-0.5 rounded-full"></span>
+        </div>
+        <div class="relative">
+          <input id="input-spins" type="number" inputmode="numeric" min="0" placeholder="例: 245"
+            class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-400 focus:outline-none px-3.5 py-2.5 text-lg font-bold text-white pr-12" />
+          <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">回転</span>
+        </div>
+        <label id="merge-pending-wrap" class="hidden flex items-center gap-2 text-[11px] text-amber-200 bg-slate-950/70 border border-amber-500/30 rounded-lg px-2.5 py-1.5 cursor-pointer select-none">
+          <input id="merge-pending-chk" type="checkbox" class="rounded accent-amber-400" />
+          <span id="merge-pending-label">現在の未当選分を足して記録</span>
+        </label>
+      </div>
+
+      <!-- RUSH & Special/LT toggles -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <span id="label-rush-toggle" class="block text-xs font-semibold text-slate-300 mb-1.5">ヒーローズRUSH</span>
+          <div class="grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
+            <button id="rush-no-btn" type="button" class="py-2 rounded-lg text-xs font-bold transition">通常</button>
+            <button id="rush-yes-btn" type="button" class="py-2 rounded-lg text-xs font-bold transition">突入</button>
+          </div>
+        </div>
+        <div>
+          <span id="label-lt-toggle" class="block text-xs font-semibold text-slate-300 mb-1.5">遊タイム</span>
+          <div class="grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
+            <button id="lt-no-btn" type="button" class="py-2 rounded-lg text-xs font-bold transition">なし</button>
+            <button id="lt-yes-btn" type="button" class="py-2 rounded-lg text-xs font-bold transition">あり</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Streak Count -->
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <label for="input-streak" class="block text-xs font-semibold text-slate-300">続いた回数（連チャン）</label>
+          <span id="streak-kakenuke-hint" class="hidden text-[10px] font-bold text-rose-300 bg-rose-500/15 border border-rose-500/35 px-2 py-0.5 rounded-full">1連＝駆け抜け</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="streak-minus-btn" type="button" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-600 text-xl font-bold text-slate-200 transition">−</button>
+          <div class="relative flex-1">
+            <input id="input-streak" type="number" inputmode="numeric" min="1" value="1"
+              class="w-full h-11 text-center rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-400 focus:outline-none text-lg font-extrabold text-white pr-7" />
+            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">連</span>
+          </div>
+          <button id="streak-plus-btn" type="button" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-600 text-xl font-bold text-emerald-300 transition">＋</button>
+        </div>
+      </div>
+
+      <!-- Optional Max Payout -->
+      <div>
+        <label for="input-payout" class="block text-xs font-semibold text-slate-300 mb-1">最大出玉（任意）</label>
+        <div class="relative">
+          <input id="input-payout" type="number" inputmode="numeric" min="0" placeholder="例: 15000"
+            class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none px-3.5 py-2 text-base font-bold text-amber-200 placeholder-slate-500 pr-10" />
+          <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">発</span>
+        </div>
+      </div>
+
+      <!-- Optional Memo -->
+      <div>
+        <label for="input-memo" class="block text-xs font-semibold text-slate-400 mb-1">メモ（任意）</label>
+        <input id="input-memo" type="text" maxlength="60" placeholder="例: 竜王の顎、赤先バレ、打ち止め発見など"
+          class="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-400 focus:outline-none px-3 py-2 text-sm text-slate-100 placeholder-slate-500" />
+      </div>
+
+      <button id="submit-btn" type="button"
+        class="w-full py-3 rounded-xl font-extrabold text-sm shadow-md transition">
+        記録する
+      </button>
+    </section>
+
+    <!-- History List -->
+    <section class="space-y-2.5">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-sm font-bold text-slate-200">履歴一覧 <span id="list-count" class="text-xs font-medium text-slate-400 ml-1">(0件)</span></h2>
+        <div class="flex items-center gap-2">
+          <button id="sort-toggle-btn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 transition">
+            新しい順
+          </button>
+          <button id="open-clear-btn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-950/70 hover:bg-rose-900/70 border border-rose-800/70 text-rose-300 transition">
+            この機種を全削除
+          </button>
+        </div>
+      </div>
+
+      <div id="history-list" class="space-y-2"></div>
+
+      <div id="empty-state" class="card-surface rounded-2xl p-8 text-center space-y-1.5">
+        <p id="empty-title" class="text-sm font-semibold text-slate-300">まだ記録がありません</p>
+        <p class="text-xs text-slate-500">上のフォームから「当たった回転数・RUSH・連チャン・最大出玉」を記録できます。</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Backup / Restore Modal -->
+  <div id="backup-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl p-4 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-white">セーブ・復元（4機種まとめ）</h3>
+        <button id="close-backup-btn" type="button" class="text-slate-400 hover:text-white text-lg leading-none px-1">&times;</button>
+      </div>
+      <p class="text-xs text-slate-400">初代・禁書2・禁書2 Light・禁書3の4機種分をまとめてコピー／復元できます。</p>
+      <div class="flex gap-2">
+        <button id="export-copy-btn" type="button" class="flex-1 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
+          全データをコピー
+        </button>
+        <button id="import-apply-btn" type="button" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+          貼り付けて復元
+        </button>
+      </div>
+      <textarea id="backup-textarea" rows="7" placeholder="ここにセーブデータ（JSON）を貼り付けて「貼り付けて復元」を押してください。"
+        class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-400 focus:outline-none p-2.5 text-xs font-mono text-slate-200"></textarea>
+    </div>
+  </div>
+
+  <!-- Confirm Clear Modal -->
+  <div id="clear-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-slate-900 border border-slate-700 rounded-2xl p-4 space-y-3 shadow-2xl">
+      <h3 id="clear-modal-title" class="text-sm font-bold text-white">この機種のデータを削除しますか？</h3>
+      <p class="text-xs text-slate-400">他の機種のデータは消えません。元に戻せないので注意してください。</p>
+      <div class="flex gap-2 pt-1">
+        <button id="cancel-clear-btn" type="button" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">
+          キャンセル
+        </button>
+        <button id="confirm-clear-btn" type="button" class="flex-1 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">
+          削除する
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-800/95 border border-slate-600 text-xs font-semibold text-white shadow-xl whitespace-nowrap"></div>
+
+  <script>
+    const STORAGE_KEY = 'toaru_index_hit_log_v1';
+
+    const MACHINES = {
+      index1: {
+        id: 'index1',
+        name: 'Pとある魔術の禁書目録（初代）',
+        shortName: '初代',
+        probText: '1/319.6',
+        rushLabel: 'ST（ヒーローズRUSH）',
+        rushRateLabel: 'ST突入率',
+        rushSpecText: '理論 100%',
+        rushContText: '約79%',
+        ltLabel: '遊タイム経由',
+        ltShort: '遊タイム',
+        ltBadge: '遊タイム',
+        ltRateLabel: '遊タイム率',
+        ltSpecText: '800G発動（時短1214回）',
+        ltContText: '800G',
+        rushYesText: 'ST',
+        rushBadge: 'ST',
+        avgStreakLabel: 'ST平均連',
+        tabActiveClass: 'bg-sky-400 text-slate-950 shadow-md shadow-sky-900/40',
+        rushActiveClass: 'bg-sky-400 text-slate-950 shadow',
+        submitBtnClass: 'w-full py-3 rounded-xl bg-sky-400 hover:bg-sky-300 active:scale-[0.99] text-slate-950 font-extrabold text-sm shadow-md shadow-sky-900/40 transition',
+        titleClass: 'text-sm font-bold text-sky-300',
+        badgeClass: 'bg-sky-500/20 text-sky-300 border border-sky-500/40',
+        bannerColor: 'text-sky-300'
+      },
+      index2: {
+        id: 'index2',
+        name: 'Pとある魔術の禁書目録2（319）',
+        shortName: '禁書2',
+        probText: '1/319.6',
+        rushLabel: 'RUSH（144回）',
+        rushRateLabel: 'RUSH突入率',
+        rushSpecText: '理論 70%',
+        rushContText: '約77%',
+        ltLabel: '3000発獲得',
+        ltShort: '3000発',
+        ltBadge: '3000発',
+        ltRateLabel: '3000発率',
+        ltSpecText: '1500個×2回',
+        ltContText: 'STリセット込',
+        rushYesText: 'RUSH',
+        rushBadge: 'RUSH',
+        avgStreakLabel: 'RUSH平均連',
+        tabActiveClass: 'bg-blue-500 text-white shadow-md shadow-blue-900/50',
+        rushActiveClass: 'bg-blue-500 text-white shadow',
+        submitBtnClass: 'w-full py-3 rounded-xl bg-blue-500 hover:bg-blue-400 active:scale-[0.99] text-white font-extrabold text-sm shadow-md shadow-blue-900/50 transition',
+        titleClass: 'text-sm font-bold text-blue-300',
+        badgeClass: 'bg-blue-500/20 text-blue-300 border border-blue-500/40',
+        bannerColor: 'text-blue-300'
+      },
+      index2light: {
+        id: 'index2light',
+        name: 'P禁書目録2 Light（甘）',
+        shortName: '禁書2 Light',
+        probText: '1/99.9',
+        rushLabel: 'ヒーローズRUSH',
+        rushRateLabel: 'RUSH突入率',
+        rushSpecText: '理論 50%',
+        rushContText: '約65%',
+        ltLabel: '最強領域（LT）',
+        ltShort: 'LT',
+        ltBadge: 'LT突入',
+        ltRateLabel: 'LT突入率',
+        ltSpecText: 'ST162回（1/68.0）',
+        ltContText: '約91%',
+        rushYesText: 'RUSH',
+        rushBadge: 'RUSH',
+        avgStreakLabel: 'RUSH平均連',
+        tabActiveClass: 'bg-emerald-400 text-slate-950 shadow-md shadow-emerald-900/40',
+        rushActiveClass: 'bg-emerald-400 text-slate-950 shadow',
+        submitBtnClass: 'w-full py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 active:scale-[0.99] text-slate-950 font-extrabold text-sm shadow-md shadow-emerald-900/40 transition',
+        titleClass: 'text-sm font-bold text-emerald-300',
+        badgeClass: 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40',
+        bannerColor: 'text-emerald-300'
+      },
+      index3: {
+        id: 'index3',
+        name: 'eとある魔術の禁書目録3（LT3.0）',
+        shortName: '禁書3',
+        probText: '約1/348',
+        rushLabel: 'LT（ST131回）',
+        rushRateLabel: 'LT突入率',
+        rushSpecText: '理論 50%（ALL1500個）',
+        rushContText: '約75%',
+        ltLabel: '超限界殺し',
+        ltShort: '超限界殺し',
+        ltBadge: '超限界殺し',
+        ltRateLabel: '超限界殺し率',
+        ltSpecText: '前半50%で3000+α',
+        ltContText: '50%ループ',
+        rushYesText: 'LT突入',
+        rushBadge: 'LT',
+        avgStreakLabel: 'LT平均連',
+        tabActiveClass: 'bg-violet-500 text-white shadow-md shadow-violet-900/50',
+        rushActiveClass: 'bg-violet-500 text-white shadow',
+        submitBtnClass: 'w-full py-3 rounded-xl bg-violet-500 hover:bg-violet-400 active:scale-[0.99] text-white font-extrabold text-sm shadow-md shadow-violet-900/50 transition',
+        titleClass: 'text-sm font-bold text-violet-300',
+        badgeClass: 'bg-violet-500/20 text-violet-300 border border-violet-500/40',
+        bannerColor: 'text-violet-300'
+      },
+      railgun1: {
+        id: 'railgun1',
+        name: 'Pとある科学の超電磁砲（初代）',
+        shortName: '超電磁砲',
+        probText: '1/239.2',
+        rushLabel: 'RUSH EXTRA',
+        rushRateLabel: 'RUSH突入率',
+        rushSpecText: '理論 約50%',
+        rushContText: '約80%',
+        ltLabel: '2000発以上',
+        ltShort: '2000発+',
+        ltBadge: '2000発+',
+        ltRateLabel: '2000発+率',
+        ltSpecText: '右50%で2000〜4700個',
+        ltContText: '右1/68.2',
+        rushYesText: 'EXTRA',
+        rushBadge: 'EXTRA',
+        avgStreakLabel: 'RUSH平均連',
+        tabActiveClass: 'bg-amber-400 text-slate-950 shadow-md shadow-amber-900/40',
+        rushActiveClass: 'bg-amber-400 text-slate-950 shadow',
+        submitBtnClass: 'w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-[0.99] text-slate-950 font-extrabold text-sm shadow-md shadow-amber-900/40 transition',
+        titleClass: 'text-sm font-bold text-amber-300',
+        badgeClass: 'bg-amber-500/20 text-amber-300 border border-amber-500/40',
+        bannerColor: 'text-amber-300'
+      },
+      railgun2: {
+        id: 'railgun2',
+        name: 'Pとある科学の超電磁砲2（319）',
+        shortName: '超電磁砲2',
+        probText: '1/319.6',
+        rushLabel: 'RUSH（150回）',
+        rushRateLabel: 'RUSH突入率',
+        rushSpecText: '理論 約70%',
+        rushContText: '約77%',
+        ltLabel: '3000発以上',
+        ltShort: '3000発+',
+        ltBadge: '3000発+',
+        ltRateLabel: '3000発+率',
+        ltSpecText: '右60%で2000個以上',
+        ltContText: '150回/10000回',
+        rushYesText: 'RUSH',
+        rushBadge: 'RUSH',
+        avgStreakLabel: 'RUSH平均連',
+        tabActiveClass: 'bg-orange-400 text-slate-950 shadow-md shadow-orange-900/40',
+        rushActiveClass: 'bg-orange-400 text-slate-950 shadow',
+        submitBtnClass: 'w-full py-3 rounded-xl bg-orange-400 hover:bg-orange-300 active:scale-[0.99] text-slate-950 font-extrabold text-sm shadow-md shadow-orange-900/40 transition',
+        titleClass: 'text-sm font-bold text-orange-300',
+        badgeClass: 'bg-orange-500/20 text-orange-300 border border-orange-500/40',
+        bannerColor: 'text-orange-300'
+      },
+      railgunpn: {
+        id: 'railgunpn',
+        name: 'e超電磁砲 PHASE NEXT',
+        shortName: '超電磁砲PN',
+        probText: '1/169.7',
+        rushLabel: '超超電磁砲RUSH（LT）',
+        rushRateLabel: 'LT突入率',
+        rushSpecText: '理論 約25%',
+        rushContText: '約77%',
+        ltLabel: '3000発以上',
+        ltShort: '3000発+',
+        ltBadge: '3000発+',
+        ltRateLabel: '3000発+率',
+        ltSpecText: 'LT中約53%（最大7500+α）',
+        ltContText: 'ST125回',
+        rushYesText: 'LT突入',
+        rushBadge: 'LT',
+        avgStreakLabel: 'LT平均連',
+        tabActiveClass: 'bg-yellow-400 text-slate-950 shadow-md shadow-yellow-900/40',
+        rushActiveClass: 'bg-yellow-400 text-slate-950 shadow',
+        submitBtnClass: 'w-full py-3 rounded-xl bg-yellow-400 hover:bg-yellow-300 active:scale-[0.99] text-slate-950 font-extrabold text-sm shadow-md shadow-yellow-900/40 transition',
+        titleClass: 'text-sm font-bold text-yellow-300',
+        badgeClass: 'bg-yellow-500/20 text-yellow-300 border border-yellow-500/40',
+        bannerColor: 'text-yellow-300'
+      },
+      accel1: {
+        id: 'accel1',
+        name: 'e一方通行（539）',
+        shortName: '一方通行',
+        probText: '1/539',
+        rushLabel: 'RUSHチャレンジ',
+        rushRateLabel: 'RUSH突入率',
+        rushSpecText: '理論 約51%（継続60%）',
+        rushContText: '約60%',
+        ltLabel: 'HYPER（LT）',
+        ltShort: 'LT',
+        ltBadge: 'LT突入',
+        ltRateLabel: 'LT突入率',
+        ltSpecText: 'ST151回（右1/110）',
+        ltContText: '約75%',
+        rushYesText: 'RUSH',
+        rushBadge: 'RUSH',
+        avgStreakLabel: 'RUSH平均連',
+        tabActiveClass: 'bg-rose-500 text-white shadow-md shadow-rose-900/50',
+        rushActiveClass: 'bg-rose-500 text-white shadow',
+        submitBtnClass: 'w-full py-3 rounded-xl bg-rose-500 hover:bg-rose-400 active:scale-[0.99] text-white font-extrabold text-sm shadow-md shadow-rose-900/50 transition',
+        titleClass: 'text-sm font-bold text-rose-300',
+        badgeClass: 'bg-rose-500/20 text-rose-300 border border-rose-500/40',
+        bannerColor: 'text-rose-300'
+      },
+      accelsaikyo: {
+        id: 'accelsaikyo',
+        name: 'e一方通行 最狂（253）',
+        shortName: '一方通行最狂',
+        probText: '1/253',
+        rushLabel: 'OVER RUSH（ST15回）',
+        rushRateLabel: 'RUSH突入率',
+        rushSpecText: '理論 約30%（右1/13）',
+        rushContText: '約70%',
+        ltLabel: '最狂ジャッジ',
+        ltShort: '最狂J',
+        ltBadge: '最狂J',
+        ltRateLabel: '最狂J率',
+        ltSpecText: '右25%（45%で7500個）',
+        ltContText: '3000+α',
+        rushYesText: 'RUSH',
+        rushBadge: 'RUSH',
+        avgStreakLabel: 'RUSH平均連',
+        tabActiveClass: 'bg-fuchsia-500 text-white shadow-md shadow-fuchsia-900/50',
+        rushActiveClass: 'bg-fuchsia-500 text-white shadow',
+        submitBtnClass: 'w-full py-3 rounded-xl bg-fuchsia-500 hover:bg-fuchsia-400 active:scale-[0.99] text-white font-extrabold text-sm shadow-md shadow-fuchsia-900/50 transition',
+        titleClass: 'text-sm font-bold text-fuchsia-300',
+        badgeClass: 'bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/40',
+        bannerColor: 'text-fuchsia-300'
+      }
+    };
+
+    const MACHINE_KEYS = ['index1', 'index2', 'index2light', 'index3', 'railgun1', 'railgun2', 'railgunpn', 'accel1', 'accelsaikyo'];
+
+    let data = {
+      index1: [],
+      index2: [],
+      index2light: [],
+      index3: [],
+      railgun1: [],
+      railgun2: [],
+      railgunpn: [],
+      accel1: [],
+      accelsaikyo: []
+    };
+    let pending = {
+      index1: 0,
+      index2: 0,
+      index2light: 0,
+      index3: 0,
+      railgun1: 0,
+      railgun2: 0,
+      railgunpn: 0,
+      accel1: 0,
+      accelsaikyo: 0
+    };
+    let activeMachine = 'index3';
+    let formRush = false;
+    let formLt = false;
+    let editingId = null;
+    let sortNewestFirst = true;
+    let toastTimer = null;
+
+    function sanitizeRecord(item) {
+      if (!item || typeof item !== 'object') return null;
+      return {
+        id: typeof item.id === 'string' ? item.id : ('hit_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7)),
+        spins: Math.max(0, Math.floor(Number(item.spins) || 0)),
+        rush: Boolean(item.rush || item.lt),
+        lt: Boolean(item.lt),
+        streak: Math.max(1, Math.floor(Number(item.streak) || 1)),
+        payout: Math.max(0, Math.floor(Number(item.payout) || 0)),
+        memo: typeof item.memo === 'string' ? item.memo.slice(0, 60) : '',
+        createdAt: typeof item.createdAt === 'string' ? item.createdAt : new Date().toISOString()
+      };
+    }
+
+    function sanitizePending(val) {
+      const n = Math.floor(Number(val));
+      return Number.isFinite(n) && n > 0 ? n : 0;
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            MACHINE_KEYS.forEach(k => {
+              data[k] = Array.isArray(parsed[k]) ? parsed[k].map(sanitizeRecord).filter(Boolean) : [];
+              pending[k] = parsed.pending ? sanitizePending(parsed.pending[k]) : 0;
+            });
+            if (parsed.activeMachine && MACHINES[parsed.activeMachine]) {
+              activeMachine = parsed.activeMachine;
+            }
+          }
+        }
+      } catch (e) {
+        data = Object.fromEntries(MACHINE_KEYS.map(k => [k, []]));
+        pending = Object.fromEntries(MACHINE_KEYS.map(k => [k, 0]));
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ activeMachine, pending, ...Object.fromEntries(MACHINE_KEYS.map(k => [k, data[k]])) }));
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        document.getElementById('save-status').textContent = `自動保存済（${hh}:${mm}）`;
+      } catch (e) {
+        document.getElementById('save-status').textContent = '一時保存中';
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden', 'toast-enter');
+      void el.offsetWidth;
+      el.classList.add('toast-enter');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2000);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function currentRecords() {
+      return data[activeMachine];
+    }
+
+    function updateMachineChrome() {
+      const m = MACHINES[activeMachine];
+
+      document.querySelectorAll('.machine-tab').forEach(btn => {
+        const key = btn.dataset.machine;
+        if (key === activeMachine) {
+          btn.className = `machine-tab py-2 px-1.5 rounded-xl text-center transition ${MACHINES[key].tabActiveClass}`;
+        } else {
+          btn.className = 'machine-tab py-2 px-1.5 rounded-xl text-center transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/70';
+        }
+      });
+
+      MACHINE_KEYS.forEach(k => {
+        const p = pending[k] || 0;
+        const c = data[k].length;
+        document.getElementById(`tab-count-${k}`).textContent = p > 0 ? `${c}件 / +${p}G` : `${c}件`;
+      });
+
+      document.getElementById('spec-banner').innerHTML = `
+        <span class="font-bold ${m.bannerColor}">${escapeHtml(m.name)}</span>
+        <span class="text-slate-400">通常 <strong class="text-slate-200">${escapeHtml(m.probText)}</strong> ／ ${escapeHtml(m.rushBadge)} <strong class="text-slate-200">${escapeHtml(m.rushContText)}</strong> ／ ${escapeHtml(m.ltShort)} <strong class="text-slate-200">${escapeHtml(m.ltContText)}</strong></span>
+      `;
+
+      document.getElementById('stat-rush-label').textContent = m.rushRateLabel;
+      document.getElementById('stat-rush-spec').textContent = m.rushSpecText;
+      document.getElementById('stat-lt-label').textContent = m.ltRateLabel;
+      document.getElementById('stat-lt-spec').textContent = m.ltSpecText;
+
+      document.getElementById('label-rush-toggle').textContent = m.rushLabel;
+      document.getElementById('rush-yes-btn').textContent = m.rushYesText;
+      document.getElementById('label-lt-toggle').textContent = m.ltLabel;
+      document.getElementById('lt-yes-btn').textContent = m.ltShort;
+
+      const formTitle = document.getElementById('form-title');
+      formTitle.className = m.titleClass;
+      formTitle.textContent = editingId ? `${m.shortName}の記録を編集中` : `${m.shortName}の当たりを記録`;
+
+      const submitBtn = document.getElementById('submit-btn');
+      submitBtn.className = m.submitBtnClass;
+      submitBtn.textContent = editingId ? '更新する' : '記録する';
+
+      document.getElementById('empty-title').textContent = `${m.shortName}の記録はまだありません`;
+      document.getElementById('clear-modal-title').textContent = `${m.shortName}のデータをすべて削除しますか？`;
+    }
+
+    function updateToggleStyles() {
+      const m = MACHINES[activeMachine];
+      const rushNo = document.getElementById('rush-no-btn');
+      const rushYes = document.getElementById('rush-yes-btn');
+      const ltNo = document.getElementById('lt-no-btn');
+      const ltYes = document.getElementById('lt-yes-btn');
+
+      if (formRush) {
+        rushNo.className = 'py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 transition';
+        rushYes.className = `py-2 rounded-lg text-xs font-bold transition ${m.rushActiveClass}`;
+      } else {
+        rushNo.className = 'py-2 rounded-lg text-xs font-bold bg-slate-700 text-white shadow transition';
+        rushYes.className = 'py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 transition';
+      }
+
+      if (formLt) {
+        ltNo.className = 'py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 transition';
+        ltYes.className = 'py-2 rounded-lg text-xs font-bold rainbow-pill shadow transition';
+      } else {
+        ltNo.className = 'py-2 rounded-lg text-xs font-bold bg-slate-700 text-white shadow transition';
+        ltYes.className = 'py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 transition';
+      }
+
+      updateKakenukeHint();
+    }
+
+    function updateKakenukeHint() {
+      const hint = document.getElementById('streak-kakenuke-hint');
+      const v = Math.floor(Number(document.getElementById('input-streak').value)) || 1;
+      if (formRush && v === 1) {
+        hint.classList.remove('hidden');
+      } else {
+        hint.classList.add('hidden');
+      }
+    }
+
+    function resetForm() {
+      editingId = null;
+      document.getElementById('input-spins').value = '';
+      document.getElementById('input-streak').value = '1';
+      document.getElementById('input-payout').value = '';
+      document.getElementById('input-memo').value = '';
+      document.getElementById('merge-pending-chk').checked = false;
+      formRush = activeMachine === 'index1';
+      formLt = false;
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
+      updateMachineChrome();
+      updateToggleStyles();
+      renderPending();
+    }
+
+    function renderStats() {
+      const m = MACHINES[activeMachine];
+      const records = currentRecords();
+      const totalHits = records.length;
+      const hitSpins = records.reduce((sum, r) => sum + Number(r.spins || 0), 0);
+      const pSpins = pending[activeMachine] || 0;
+      const totalSpins = hitSpins + pSpins;
+      const rushRecords = records.filter(r => r.rush);
+      const rushCount = rushRecords.length;
+      const ltCount = records.filter(r => r.lt).length;
+
+      document.getElementById('stat-hits').innerHTML = `${totalHits}<span class="text-xs font-medium text-slate-400 ml-0.5">回</span>`;
+      document.getElementById('stat-total-spin').innerHTML = `${totalSpins.toLocaleString()}<span class="text-xs font-medium text-slate-400 ml-0.5">G</span>`;
+      const pendingSub = document.getElementById('stat-pending-sub');
+      if (pSpins > 0) {
+        pendingSub.textContent = `うち未当選 +${pSpins.toLocaleString()}G`;
+        pendingSub.classList.remove('hidden');
+      } else {
+        pendingSub.classList.add('hidden');
+      }
+      document.getElementById('stat-avg-spin').textContent = (totalHits > 0 && totalSpins > 0) ? `1/${(totalSpins / totalHits).toFixed(1)}` : '-';
+
+      const rushRate = totalHits > 0 ? ((rushCount / totalHits) * 100).toFixed(1) : '0.0';
+      const ltRate = totalHits > 0 ? ((ltCount / totalHits) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('stat-rush-rate').textContent = `${rushRate}%`;
+      document.getElementById('stat-rush-count').textContent = `${rushCount} / ${totalHits}`;
+      document.getElementById('stat-lt-rate').textContent = `${ltRate}%`;
+      document.getElementById('stat-lt-count').textContent = `${ltCount} / ${totalHits}`;
+
+      document.getElementById('stat-max-streak').textContent = totalHits > 0
+        ? `${Math.max(...records.map(r => Number(r.streak || 1)))}連`
+        : '-';
+
+      const avgStreakText = rushCount > 0
+        ? `${(rushRecords.reduce((s, r) => s + Number(r.streak || 1), 0) / rushCount).toFixed(1)}連`
+        : '-';
+      document.getElementById('stat-avg-streak-label').textContent = m.avgStreakLabel;
+      document.getElementById('stat-avg-streak').textContent = avgStreakText;
+
+      const kakenukeCount = rushRecords.filter(r => Math.max(1, Number(r.streak || 1)) === 1).length;
+      const kakenukeRate = rushCount > 0 ? `${((kakenukeCount / rushCount) * 100).toFixed(1)}%` : '-';
+      document.getElementById('stat-kakenuke-rate').textContent = kakenukeRate;
+      document.getElementById('stat-kakenuke-count').textContent = `${kakenukeCount} / ${rushCount}`;
+
+      const payoutVals = records.map(r => Math.max(0, Number(r.payout || 0)));
+      const maxPayout = payoutVals.length > 0 ? Math.max(...payoutVals) : 0;
+      const totalPayout = payoutVals.reduce((s, v) => s + v, 0);
+      document.getElementById('stat-max-payout').textContent = maxPayout > 0 ? `${maxPayout.toLocaleString()}発` : '-';
+      document.getElementById('stat-total-payout').textContent = totalPayout > 0 ? `${totalPayout.toLocaleString()}発` : '-';
+    }
+
+    function renderList() {
+      const m = MACHINES[activeMachine];
+      const records = currentRecords();
+      const listEl = document.getElementById('history-list');
+      const emptyEl = document.getElementById('empty-state');
+      document.getElementById('list-count').textContent = `(${records.length}件)`;
+
+      if (records.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      const indexed = records.map((r, idx) => ({ ...r, orderNum: idx + 1 }));
+      const ordered = sortNewestFirst ? indexed.slice().reverse() : indexed;
+
+      listEl.innerHTML = ordered.map(r => {
+        let statusPill = `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700 whitespace-nowrap">通常</span>`;
+        if (r.lt) {
+          statusPill = `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold rainbow-pill whitespace-nowrap">${escapeHtml(m.ltBadge)}</span>`;
+        } else if (r.rush) {
+          statusPill = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold whitespace-nowrap ${m.badgeClass}">${escapeHtml(m.rushBadge)}</span>`;
+        }
+
+        const spinColor = Number(r.spins) >= 600 ? 'text-rose-300' : (Number(r.spins) <= 100 ? 'text-emerald-300' : 'text-white');
+        const sCount = Math.max(1, Number(r.streak || 1));
+        let streakBadge;
+        if (r.rush && sCount === 1) {
+          streakBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-500/20 text-rose-300 border border-rose-500/40 whitespace-nowrap">駆け抜け</span>`;
+        } else if (r.rush) {
+          streakBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 whitespace-nowrap">${sCount}連</span>`;
+        } else {
+          streakBadge = `<span class="text-xs text-slate-400 font-medium whitespace-nowrap">${sCount}回</span>`;
+        }
+        const payoutVal = Math.max(0, Number(r.payout || 0));
+        const payoutBadge = payoutVal > 0
+          ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/35 whitespace-nowrap tabular-nums">${payoutVal.toLocaleString()}発</span>`
+          : '';
+
+        const memoHtml = r.memo ? `<div class="text-[11px] text-slate-400 mt-1 break-words">${escapeHtml(r.memo)}</div>` : '';
+
+        return `
+          <div class="card-surface rounded-xl px-3.5 py-3 flex items-center justify-between gap-2 ${r.lt ? 'border-amber-500/40' : ''}">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[11px] font-bold text-slate-500">#${r.orderNum}</span>
+                <span class="text-base font-extrabold ${spinColor} tabular-nums">${Number(r.spins).toLocaleString()}<span class="text-xs font-medium text-slate-400 ml-0.5">回転</span></span>
+                ${statusPill}
+                ${streakBadge}
+                ${payoutBadge}
+              </div>
+              ${memoHtml}
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-action="edit" data-id="${escapeHtml(r.id)}"
+                class="px-2 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 transition">編集</button>
+              <button type="button" data-action="delete" data-id="${escapeHtml(r.id)}"
+                class="px-2 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-rose-900/70 border border-slate-700 hover:border-rose-700 text-slate-400 hover:text-rose-200 transition">削除</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPending() {
+      const p = pending[activeMachine] || 0;
+      document.getElementById('pending-display').textContent = p.toLocaleString();
+
+      const addInput = document.getElementById('input-pending-add');
+      const rawAdd = addInput.value.trim();
+      const addVal = Math.floor(Number(rawAdd));
+      const previewRow = document.getElementById('pending-preview-row');
+      const previewText = document.getElementById('pending-preview-text');
+      const quickActions = document.getElementById('pending-quick-actions');
+
+      if (rawAdd !== '' && Number.isFinite(addVal) && addVal >= 0) {
+        previewRow.classList.remove('hidden');
+        previewText.textContent = `加算後：${(p + addVal).toLocaleString()} 回転`;
+        quickActions.classList.add('hidden');
+      } else {
+        previewRow.classList.add('hidden');
+        if (p > 0) {
+          quickActions.classList.remove('hidden');
+        } else {
+          quickActions.classList.add('hidden');
+        }
+      }
+
+      const hitBadge = document.getElementById('hit-pending-badge');
+      const mergeWrap = document.getElementById('merge-pending-wrap');
+      const mergeLabel = document.getElementById('merge-pending-label');
+      const mergeChk = document.getElementById('merge-pending-chk');
+      const spinRaw = document.getElementById('input-spins').value.trim();
+      const spinNum = Math.floor(Number(spinRaw));
+
+      if (p > 0 && !editingId) {
+        hitBadge.textContent = `途中 +${p.toLocaleString()}G`;
+        hitBadge.classList.remove('hidden');
+        mergeWrap.classList.remove('hidden');
+        if (mergeChk.checked && spinRaw !== '' && Number.isFinite(spinNum) && spinNum >= 0) {
+          mergeLabel.textContent = `途中 ${p.toLocaleString()}G を合算 → 合計 ${(p + spinNum).toLocaleString()}回転 で記録`;
+        } else {
+          mergeLabel.textContent = `現在の未当選 ${p.toLocaleString()}G を足して記録`;
+        }
+      } else {
+        hitBadge.classList.add('hidden');
+        mergeWrap.classList.add('hidden');
+      }
+    }
+
+    function renderAll() {
+      updateMachineChrome();
+      updateToggleStyles();
+      renderPending();
+      renderStats();
+      renderList();
+    }
+
+    function switchMachine(key) {
+      if (!MACHINES[key] || key === activeMachine) return;
+      activeMachine = key;
+      document.getElementById('input-pending-add').value = '';
+      resetForm();
+      saveData();
+      renderAll();
+    }
+
+    function handleSubmit() {
+      const spinVal = document.getElementById('input-spins').value.trim();
+      const rawSpins = Number(spinVal);
+      if (spinVal === '' || !Number.isFinite(rawSpins) || rawSpins < 0) {
+        showToast('当たった回転数を入力してください');
+        document.getElementById('input-spins').focus();
+        return;
+      }
+
+      let streak = Math.floor(Number(document.getElementById('input-streak').value));
+      if (!Number.isFinite(streak) || streak < 1) streak = 1;
+      let payout = Math.floor(Number(document.getElementById('input-payout').value));
+      if (!Number.isFinite(payout) || payout < 0) payout = 0;
+      const memo = document.getElementById('input-memo').value.trim();
+
+      const finalRush = formRush || formLt;
+      const finalLt = formLt;
+      const records = currentRecords();
+      const pBefore = pending[activeMachine] || 0;
+      const mergeChecked = document.getElementById('merge-pending-chk').checked;
+
+      if (editingId) {
+        const target = records.find(r => r.id === editingId);
+        if (target) {
+          target.spins = Math.floor(rawSpins);
+          target.rush = finalRush;
+          target.lt = finalLt;
+          target.streak = streak;
+          target.payout = payout;
+          target.memo = memo;
+          showToast('記録を更新しました');
+        }
+      } else {
+        const finalSpins = mergeChecked ? Math.floor(rawSpins) + pBefore : Math.floor(rawSpins);
+        records.push({
+          id: 'hit_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          spins: finalSpins,
+          rush: finalRush,
+          lt: finalLt,
+          streak,
+          payout,
+          memo,
+          createdAt: new Date().toISOString()
+        });
+        if (pBefore > 0) {
+          pending[activeMachine] = 0;
+          showToast(`${finalSpins.toLocaleString()}回転で記録（途中Gをリセット）`);
+        } else {
+          showToast(`${MACHINES[activeMachine].shortName}に記録しました`);
+        }
+      }
+
+      saveData();
+      resetForm();
+      renderAll();
+    }
+
+    function startEdit(id) {
+      const target = currentRecords().find(r => r.id === id);
+      if (!target) return;
+      editingId = id;
+      document.getElementById('input-spins').value = String(target.spins);
+      formRush = Boolean(target.rush);
+      formLt = Boolean(target.lt);
+      document.getElementById('input-streak').value = String(target.streak || 1);
+      const pVal = Math.max(0, Number(target.payout || 0));
+      document.getElementById('input-payout').value = pVal > 0 ? String(pVal) : '';
+      document.getElementById('input-memo').value = target.memo || '';
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+      updateMachineChrome();
+      updateToggleStyles();
+      renderPending();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteRecord(id) {
+      data[activeMachine] = currentRecords().filter(r => r.id !== id);
+      if (editingId === id) resetForm();
+      saveData();
+      renderAll();
+      showToast('削除しました');
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('コピーしました')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.getElementById('backup-textarea');
+      ta.value = text;
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('コピーしました');
+      } catch (e) {
+        showToast('手動でコピーしてください');
+      }
+    }
+
+    // Pending hamari controls
+    function addPendingSpins() {
+      const el = document.getElementById('input-pending-add');
+      const raw = el.value.trim();
+      const val = Math.floor(Number(raw));
+      if (raw === '' || !Number.isFinite(val) || val <= 0) {
+        showToast('加算する回転数を入力してください');
+        el.focus();
+        return;
+      }
+      pending[activeMachine] = (pending[activeMachine] || 0) + val;
+      el.value = '';
+      saveData();
+      renderAll();
+      showToast(`合計 ${pending[activeMachine].toLocaleString()}回転 に更新`);
+    }
+
+    function setPendingSpins() {
+      const el = document.getElementById('input-pending-add');
+      const raw = el.value.trim();
+      const val = Math.floor(Number(raw));
+      if (raw === '' || !Number.isFinite(val) || val < 0) {
+        showToast('回転数を入力してください');
+        return;
+      }
+      pending[activeMachine] = val;
+      el.value = '';
+      saveData();
+      renderAll();
+      showToast(`${val.toLocaleString()}回転 に設定しました`);
+    }
+
+    function resetPendingSpins() {
+      pending[activeMachine] = 0;
+      document.getElementById('input-pending-add').value = '';
+      document.getElementById('merge-pending-chk').checked = false;
+      saveData();
+      renderAll();
+      showToast('未当選ハマりを0に戻しました');
+    }
+
+    document.getElementById('input-pending-add').addEventListener('input', renderPending);
+    document.getElementById('input-pending-add').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') addPendingSpins();
+    });
+    document.getElementById('pending-add-btn').addEventListener('click', addPendingSpins);
+    document.getElementById('pending-set-btn').addEventListener('click', setPendingSpins);
+    document.getElementById('pending-reset-btn').addEventListener('click', resetPendingSpins);
+    document.getElementById('pending-reset-btn-2').addEventListener('click', resetPendingSpins);
+    document.getElementById('pending-to-hit-btn').addEventListener('click', () => {
+      document.getElementById('input-spins').value = String(pending[activeMachine] || 0);
+      document.getElementById('merge-pending-chk').checked = false;
+      renderPending();
+      document.getElementById('input-spins').focus();
+      showToast('当り入力欄にセットしました');
+    });
+    document.getElementById('merge-pending-chk').addEventListener('change', renderPending);
+    document.getElementById('input-spins').addEventListener('input', renderPending);
+
+    // Machine tabs
+    document.querySelectorAll('.machine-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchMachine(btn.dataset.machine));
+    });
+
+    // Toggles
+    document.getElementById('rush-no-btn').addEventListener('click', () => {
+      formRush = false;
+      formLt = false;
+      document.getElementById('input-streak').value = '1';
+      updateToggleStyles();
+    });
+    document.getElementById('rush-yes-btn').addEventListener('click', () => {
+      formRush = true;
+      updateToggleStyles();
+    });
+    document.getElementById('lt-no-btn').addEventListener('click', () => {
+      formLt = false;
+      updateToggleStyles();
+    });
+    document.getElementById('lt-yes-btn').addEventListener('click', () => {
+      formLt = true;
+      formRush = true;
+      updateToggleStyles();
+    });
+
+    // Streak stepper
+    document.getElementById('streak-minus-btn').addEventListener('click', () => {
+      const el = document.getElementById('input-streak');
+      el.value = String(Math.max(1, (Math.floor(Number(el.value)) || 1) - 1));
+      updateKakenukeHint();
+    });
+    document.getElementById('streak-plus-btn').addEventListener('click', () => {
+      const el = document.getElementById('input-streak');
+      const v = (Math.floor(Number(el.value)) || 1) + 1;
+      el.value = String(v);
+      if (v >= 2 && !formRush) {
+        formRush = true;
+        updateToggleStyles();
+      } else {
+        updateKakenukeHint();
+      }
+    });
+    document.getElementById('input-streak').addEventListener('input', updateKakenukeHint);
+
+    document.getElementById('submit-btn').addEventListener('click', handleSubmit);
+    document.getElementById('cancel-edit-btn').addEventListener('click', resetForm);
+    document.getElementById('input-spins').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleSubmit();
+    });
+
+    document.getElementById('history-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      if (btn.dataset.action === 'edit') startEdit(btn.dataset.id);
+      if (btn.dataset.action === 'delete') deleteRecord(btn.dataset.id);
+    });
+
+    document.getElementById('sort-toggle-btn').addEventListener('click', (e) => {
+      sortNewestFirst = !sortNewestFirst;
+      e.currentTarget.textContent = sortNewestFirst ? '新しい順' : '古い順';
+      renderList();
+    });
+
+    // Backup modal
+    document.getElementById('open-backup-btn').addEventListener('click', () => {
+      document.getElementById('backup-textarea').value = JSON.stringify({ activeMachine, pending, ...Object.fromEntries(MACHINE_KEYS.map(k => [k, data[k]])) }, null, 2);
+      document.getElementById('backup-modal').classList.remove('hidden');
+    });
+    document.getElementById('close-backup-btn').addEventListener('click', () => {
+      document.getElementById('backup-modal').classList.add('hidden');
+    });
+    document.getElementById('backup-modal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) e.currentTarget.classList.add('hidden');
+    });
+    document.getElementById('export-copy-btn').addEventListener('click', () => {
+      copyText(JSON.stringify({ activeMachine, pending, ...Object.fromEntries(MACHINE_KEYS.map(k => [k, data[k]])) }));
+    });
+    document.getElementById('import-apply-btn').addEventListener('click', () => {
+      try {
+        const parsed = JSON.parse(document.getElementById('backup-textarea').value.trim());
+        if (!parsed || typeof parsed !== 'object') throw new Error('Invalid');
+        MACHINE_KEYS.forEach(k => {
+          if (Array.isArray(parsed[k])) {
+            data[k] = parsed[k].map(sanitizeRecord).filter(Boolean);
+          }
+          if (parsed.pending && k in parsed.pending) {
+            pending[k] = sanitizePending(parsed.pending[k]);
+          }
+        });
+        if (parsed.activeMachine && MACHINES[parsed.activeMachine]) {
+          activeMachine = parsed.activeMachine;
+        }
+        saveData();
+        resetForm();
+        renderAll();
+        document.getElementById('backup-modal').classList.add('hidden');
+        const total = MACHINE_KEYS.reduce((s, k) => s + data[k].length, 0);
+        showToast(`合計${total}件を復元しました`);
+      } catch (e) {
+        showToast('データ形式を確認してください');
+      }
+    });
+
+    // Clear modal
+    document.getElementById('open-clear-btn').addEventListener('click', () => {
+      if (currentRecords().length === 0 && (pending[activeMachine] || 0) === 0) {
+        showToast('削除するデータがありません');
+        return;
+      }
+      document.getElementById('clear-modal').classList.remove('hidden');
+    });
+    document.getElementById('cancel-clear-btn').addEventListener('click', () => {
+      document.getElementById('clear-modal').classList.add('hidden');
+    });
+    document.getElementById('clear-modal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) e.currentTarget.classList.add('hidden');
+    });
+    document.getElementById('confirm-clear-btn').addEventListener('click', () => {
+      data[activeMachine] = [];
+      pending[activeMachine] = 0;
+      document.getElementById('input-pending-add').value = '';
+      resetForm();
+      saveData();
+      renderAll();
+      document.getElementById('clear-modal').classList.add('hidden');
+      showToast(`${MACHINES[activeMachine].shortName}のデータを削除しました`);
+    });
+
+    loadData();
+    if (activeMachine === 'index1' && data.index1.length === 0) {
+      formRush = true;
+    }
+    renderAll();
+  </script>
+</body>
+</html>
